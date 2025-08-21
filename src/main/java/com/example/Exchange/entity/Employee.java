@@ -3,9 +3,8 @@ package com.example.Exchange.entity;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.example.Exchange.validation.UpperCase;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -21,8 +20,9 @@ import jakarta.persistence.Table;
 public class Employee {
 
     @Id
-    private Long id;
-    
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+//    @UpperCase
     private String name;
     
     private String email;

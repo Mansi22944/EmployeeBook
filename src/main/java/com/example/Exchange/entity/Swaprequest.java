@@ -3,9 +3,10 @@ package com.example.Exchange.entity;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -15,7 +16,8 @@ import jakarta.persistence.ManyToOne;
 public class Swaprequest {
 
 	@Id
-	private Long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
 	
 	@ManyToOne
 	@JoinColumn(name="requester_id")
